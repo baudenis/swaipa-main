@@ -1,0 +1,62 @@
+<svg width="1500" height="280" viewBox="0 0 1500 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="shirt" d="M-66 90L-101 109L-132 137L-101 179L-72 158V270H72V158L101 179L132 137L101 109L66 90L36 78C32 106 20 118 0 118C-20 118-32 106-36 78L-66 90Z"/>
+
+    <mask id="green-shirt-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="280">
+      <rect width="1500" height="280" fill="white"/>
+      <use href="#shirt" transform="translate(750 0)" fill="black" stroke="black" stroke-width="18"/>
+      <use href="#shirt" transform="translate(640 0)" fill="black" stroke="black" stroke-width="18"/>
+    </mask>
+    <mask id="green-hanger-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="280">
+      <rect width="1500" height="280" fill="white"/>
+      <use href="#shirt" transform="translate(860 0)" fill="black" stroke="black" stroke-width="18"/>
+      <use href="#shirt" transform="translate(750 0)" fill="black" stroke="black" stroke-width="18"/>
+      <use href="#shirt" transform="translate(640 0)" fill="black" stroke="black" stroke-width="18"/>
+    </mask>
+
+    <mask id="gold-shirt-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="280">
+      <rect width="1500" height="280" fill="white"/>
+      <use href="#shirt" transform="translate(640 0)" fill="black" stroke="black" stroke-width="18"/>
+    </mask>
+    <mask id="gold-hanger-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="280">
+      <rect width="1500" height="280" fill="white"/>
+      <use href="#shirt" transform="translate(750 0)" fill="black" stroke="black" stroke-width="18"/>
+      <use href="#shirt" transform="translate(640 0)" fill="black" stroke="black" stroke-width="18"/>
+    </mask>
+
+    <mask id="rose-hanger-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="280">
+      <rect width="1500" height="280" fill="white"/>
+      <use href="#shirt" transform="translate(640 0)" fill="black" stroke="black" stroke-width="18"/>
+    </mask>
+  </defs>
+
+  <path d="M0 35H1500" stroke="#050706" stroke-width="14"/>
+
+  <g mask="url(#green-hanger-mask)">
+    <g transform="translate(860 0)" stroke="#050706" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 35C0 9 38 8 38 35C38 51 21 58 7 66"/>
+      <path d="M7 66L-75 104H89L7 66Z"/>
+    </g>
+  </g>
+  <g mask="url(#green-shirt-mask)">
+    <use href="#shirt" transform="translate(860 0)" fill="none" stroke="#83AD93" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g mask="url(#gold-hanger-mask)">
+    <g transform="translate(750 0)" stroke="#050706" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 35C0 9 38 8 38 35C38 51 21 58 7 66"/>
+      <path d="M7 66L-75 104H89L7 66Z"/>
+    </g>
+  </g>
+  <g mask="url(#gold-shirt-mask)">
+    <use href="#shirt" transform="translate(750 0)" fill="none" stroke="#D0A66C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g mask="url(#rose-hanger-mask)">
+    <g transform="translate(640 0)" stroke="#050706" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 35C0 9 38 8 38 35C38 51 21 58 7 66"/>
+      <path d="M7 66L-75 104H89L7 66Z"/>
+    </g>
+  </g>
+  <use href="#shirt" transform="translate(640 0)" fill="none" stroke="#B86272" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

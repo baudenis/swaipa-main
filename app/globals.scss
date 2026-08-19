@@ -1,0 +1,240 @@
+@use "tailwindcss";
+
+:root {
+  --background: #070908;
+  --foreground: #f6f0e8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist), Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #d97a91;
+  color: #070908;
+}
+
+@property --portal-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.portal {
+  &:focus-visible {
+    outline: 2px solid #f7a0b6;
+    outline-offset: 1.3rem;
+  }
+
+  &:hover {
+    .portal-glow {
+      opacity: 1;
+      filter: blur(2rem) saturate(1.25);
+    }
+
+    .portal-frame {
+      box-shadow:
+        0 0 0 0.3rem rgb(24 14 18 / 90%),
+        0 0 2.2rem 0.5rem rgb(226 104 139 / 62%),
+        0 0 5rem 1rem rgb(134 48 86 / 40%),
+        inset 0 0 1.8rem rgb(255 211 199 / 55%);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portal:hover .portal-artwork {
+    scale: 1.04;
+  }
+}
+
+.portal-glow,
+.portal-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portal-glow {
+  inset: -11%;
+  z-index: -3;
+  background: conic-gradient(
+    from var(--portal-angle),
+    transparent 0deg 18deg,
+    rgb(245 138 158 / 95%) 48deg,
+    rgb(113 50 89 / 35%) 89deg,
+    transparent 128deg 165deg,
+    rgb(255 172 128 / 82%) 205deg,
+    rgb(210 86 128 / 95%) 252deg,
+    transparent 310deg 360deg
+  );
+  filter: blur(1.7rem) saturate(1.15);
+  opacity: 0.83;
+  animation: portal-swirl 13s linear infinite;
+  transition: filter 500ms ease, opacity 500ms ease;
+}
+
+.portal-ring {
+  z-index: -1;
+  background: conic-gradient(
+    from var(--portal-angle),
+    transparent 0deg 28deg,
+    #ffd2cc 44deg,
+    #db6989 76deg,
+    transparent 117deg 156deg,
+    #ffb690 190deg,
+    #9b3c69 232deg,
+    #f28ca5 276deg,
+    transparent 325deg 360deg
+  );
+  filter: drop-shadow(0 0 0.7rem rgb(236 112 148 / 88%));
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 0.3rem;
+  animation: portal-swirl 9s linear infinite;
+}
+
+.portal-ring-outer {
+  inset: -4.5%;
+}
+
+.portal-ring-inner {
+  inset: -1.5%;
+  padding: 0.15rem;
+  opacity: 0.78;
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+.portal-frame {
+  border: 1px solid rgb(255 221 214 / 55%);
+  background:
+    linear-gradient(118deg, rgb(255 191 166 / 88%), transparent 19% 73%, rgb(236 122 154 / 72%)),
+    conic-gradient(from var(--portal-angle), #2a171c, #ce6f85, #261619, #f4a081, #401f31, #2a171c);
+  box-shadow:
+    0 0 0 0.3rem rgb(24 14 18 / 90%),
+    0 0 1.8rem 0.35rem rgb(220 95 132 / 48%),
+    0 0 4.2rem rgb(125 43 77 / 28%),
+    inset 0 0 1.6rem rgb(255 211 199 / 48%);
+  animation: portal-swirl 18s linear infinite;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 500ms ease;
+
+  &::before {
+    position: absolute;
+    inset: 0.35rem;
+    z-index: 3;
+    border: 1px solid rgb(255 233 223 / 48%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 1rem rgb(245 132 159 / 64%),
+      inset 0 0 1.4rem rgb(255 154 170 / 38%);
+    content: "";
+    pointer-events: none;
+  }
+}
+
+.portal-window {
+  background:
+    radial-gradient(ellipse at 50% 34%, rgb(248 244 237 / 96%) 0%, rgb(218 215 207 / 96%) 43%, rgb(150 150 143 / 94%) 67%, #202321 100%);
+  box-shadow:
+    inset 0 0 3.6rem #000,
+    inset 0 0 1.2rem rgb(209 98 130 / 45%);
+}
+
+.portal-artwork {
+  transform-origin: center;
+  filter: drop-shadow(0 1.2rem 1.25rem rgb(42 32 34 / 22%));
+  transition: scale 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portal-particle {
+  position: absolute;
+  z-index: 4;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #ffe0da;
+  box-shadow: 0 0 0.85rem 0.3rem rgb(245 125 155 / 88%);
+  animation: portal-pulse 3.6s ease-in-out infinite;
+}
+
+.portal-particle-one {
+  top: 13%;
+  right: -2%;
+}
+
+.portal-particle-two {
+  bottom: 25%;
+  left: -3%;
+  animation-delay: -1.3s;
+}
+
+.portal-particle-three {
+  right: 4%;
+  bottom: 8%;
+  animation-delay: -2.4s;
+}
+
+@keyframes portal-swirl {
+  to {
+    --portal-angle: 360deg;
+  }
+}
+
+@keyframes portal-pulse {
+  0%,
+  100% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+@media (max-height: 700px) {
+  .portal {
+    width: min(14.8rem, 65vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-glow,
+  .portal-ring,
+  .portal-frame,
+  .portal-particle {
+    animation: none;
+  }
+
+  .portal-frame,
+  .portal-artwork {
+    transition: none;
+  }
+}
